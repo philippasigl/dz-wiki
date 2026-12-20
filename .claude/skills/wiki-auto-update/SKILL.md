@@ -55,6 +55,9 @@ Diese landen in der Review-Queue, nicht ungeprüft im Merge:
   synthetisieren ist zu urteilslastig für einen unbeaufsichtigten Lauf und würde kuratierte
   Seiten verwässern. Stattdessen listet die Review-Queue, welche Hubs vermutlich ein
   Folge-`/auto-wiki update-all` brauchen.
+- **`wiki/kernthemen.md` nicht auto-editieren.** Die Liste steuert, was newsletter,
+  tender-monitor und gesetzgebungs-update auswählen. Fehlt einem neuen Paper ein passendes Thema,
+  kommt ein Vorschlag in die Review-Queue (Schritt 2).
 - **Kein `web-check`** im Cloud-Lauf (kein Chrome/MCP dort). Der Docusaurus-Build wird ohnehin
   vom Deploy-Action (`npm run build`) geprüft, sobald der PR gemergt ist.
 - **Nicht auf `main` pushen, PR nicht mergen.** Nur Branch + Draft-PR.
@@ -71,8 +74,14 @@ gelistet — der Lauf bricht nicht ab.
 
 ```bash
 git checkout main && git pull
+python ~/.claude/skills/_shared/check_kernthemen.py --sync
 git checkout -b auto/wiki-update-<YYYY-MM-DD>
 ```
+
+Der `--sync`-Aufruf überträgt die freigegebene Fassung von `wiki/kernthemen.md` (Stand `main`) in
+die Kopie, die newsletter, tender-monitor und gesetzgebungs-update lesen. Gibt er eine Meldung
+aus, gehört sie in die Schlussmeldung: Die Kopie im Skills-Repo ist dann geändert und noch nicht
+committet. Fehlt das Skript, den Schritt überspringen und das in der Schlussmeldung sagen.
 
 Abhängigkeiten sicherstellen (im Remote-Agent-Env evtl. nötig; lokal meist schon da):
 
@@ -142,6 +151,11 @@ python scripts/check_stub_numbers.py wiki/publikationen/<slug>.md "publikationen
 
 Bei jeder Cluster-Wahl, die laut Entscheidungsbaum ein Grenzfall ist, die gewählte ID **und
 die plausibelste Alternative** notieren — kommt in die Review-Queue.
+
+Dann prüfen, ob das Paper unter ein Thema in [wiki/kernthemen.md](../../../wiki/kernthemen.md)
+fällt. Notieren: das passende Thema, oder — wenn keines passt — einen Formulierungsvorschlag
+(neues Stichwort in einem bestehenden Thema, nur im Ausnahmefall ein neues Thema). Kommt in die
+Review-Queue; die Datei selbst nicht ändern.
 
 ### 3. Graph — Node + vorgeschlagene Kanten (zur Review markiert)
 
@@ -245,6 +259,7 @@ Branch: `auto/wiki-update-<YYYY-MM-DD>`
 
 ## <slug-1>  ([wiki/publikationen/<slug-1>.md](wiki/publikationen/<slug-1>.md))
 - **Cluster:** `<gewählt>` — Grenzfall? Alternative: `<alt>`  ☐ ok
+- **Kernthemen:** fällt unter „<Thema>“ — oder: fehlt, Vorschlag: „<Stichwort> in <Thema>“  ☐ in `wiki/kernthemen.md` übernehmen ☐ verwerfen
 - **Kanten:** `<from> → <to>` (confidence: <mittel>)  ☐ bestätigen ☐ verwerfen
 - **Fact-Check:** <n> ⚠ / <m> ✗ — siehe `wiki/_fact-check/<slug-1>.md`  ☐ geprüft
 - **ignore: yes?** <Übersetzung/Duplikat? sonst „nein“>  ☐ ok
@@ -260,11 +275,13 @@ Branch: `auto/wiki-update-<YYYY-MM-DD>`
 ## Checkliste
 
 - [ ] Eigener Branch `auto/wiki-update-<datum>`, von aktuellem `main`
+- [ ] `check_kernthemen.py --sync` auf `main` gelaufen, Meldung in der Schlussmeldung
 - [ ] `download_fachtexte.py` gelaufen, `downloaded`-Liste als Arbeitsliste
 - [ ] Jeder neue Stub: konvertiert, vollständig entworfen, `check_stub_format.py` `[OK]`
 - [ ] `check_stub_numbers.py` geprüft (Abweichungen in Queue)
 - [ ] Nodes via `add_to_graph.py`, `validate_graph.py` läuft durch
 - [ ] Kanten konservativ, alle nicht-`hoch` in der Queue als „zu bestätigen“
+- [ ] Pro Paper Kernthemen-Abdeckung geprüft, fehlende Themen als Vorschlag in der Queue
 - [ ] Fact-Check pro Stub gelaufen, Findings in der Queue (keine Auto-Fixes)
 - [ ] `build_wiki_index.py`, `build_wiki_meta.py`, `sync_to_site.py` gelaufen
 - [ ] `wiki/log.md` ergänzt
