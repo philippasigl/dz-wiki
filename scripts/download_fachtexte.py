@@ -2,13 +2,24 @@
 """
 Download all Fachtexte from DZ archive.
 Handles PDF links that redirect to actual PDF files.
+
+Kategorien:
+  - "Fachtext" / "Publikation": verlinkte PDF wird geladen (die Website hat
+    neue Papiere ab ca. Nov. 2026 von "Fachtext" auf "Publikation" umgestellt).
+  - "Geldbrief": hat keine eigene PDF; die Webseite wird per Headless-Chrome
+    als "<Titel> - Dezernat Zukunft.pdf" gedruckt (Konvention der bestehenden
+    Geldbrief-PDFs). Nur Geldbriefe ab GELDBRIEF_SINCE, sonst kaeme das ganze
+    Archiv (~170 Stueck).
 """
 
 import hashlib
 import json
 import os
 import re
+import shutil
+import subprocess
 import time
+from datetime import date
 import tempfile
 from pathlib import Path
 from urllib.parse import urljoin
@@ -22,6 +33,39 @@ ARCHIVE_URL = f"{BASE_URL}/publikationen"
 OUTPUT_DIR = Path(__file__).parent.parent / "publikationen"
 DELAY = 0.5  # seconds between requests
 MAX_PAGES = 30  # safety cap; loop stops early once a page has no article cards
+WIKI_DIR = Path(__file__).parent.parent / "wiki" / "publikationen"
+
+PDF_CATEGORIES = ("Fachtext", "Publikation")
+GELDBRIEF_CATEGORY = "Geldbrief"
+GELDBRIEF_SINCE = date(2026, 10, 19)  # aeltere Geldbriefe werden nicht automatisch geholt
+GELDBRIEF_SUFFIX = " - Dezernat Zukunft"
+
+CHROME_CANDIDATES = [
+    r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+    r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+    r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+    "google-chrome", "chromium", "chrome",
+]
+
+GERMAN_MONTHS = {
+    "januar": 1, "februar": 2, "märz": 3, "maerz": 3, "april": 4, "mai": 5,
+    "juni": 6, "juli": 7, "august": 8, "september": 9, "oktober": 10,
+    "november": 11, "dezember": 12,
+}
+
+
+def parse_german_date(text: str):
+    """'10. Dezember 2026' -> date(2026, 12, 10); None if unparsable."""
+    m = re.match(r"\s*(\d{1,2})\.\s*([A-Za-zÄÖÜäöü]+)\s+(\d{4})", text or "")
+    if not m:
+        return None
+    month = GERMAN_MONTHS.get(m.group(2).lower())
+    if not month:
+        return None
+    try:
+        return date(int(m.group(3)), month, int(m.group(1)))
+    except ValueError:
+        return None
 
 def get_archive_page(page_num: int) -> str:
     """Fetch an archive listing page (1-indexed; page 1 has no /page: suffix)."""
@@ -30,30 +74,89 @@ def get_archive_page(page_num: int) -> str:
     response.raise_for_status()
     return response.text
 
-def extract_article_links(html: str) -> list:
-    """Extract Fachtext article URLs from an archive listing page.
+def extract_articles(html: str) -> list:
+    """Extract article cards from an archive listing page.
 
-    The listing shows every category (Fachtext, Geldbrief, Dashboard, ...) on
-    the same unfiltered page; each card carries its category as visible text
-    in `.article-card__category`, so filtering happens here rather than via
-    a URL query param (the site's category filter is client-side JS, no
-    server-rendered filtered URL exists).
+    The listing shows every category (Fachtext, Publikation, Geldbrief,
+    Dashboard, ...) on the same unfiltered page; each card carries its
+    category as visible text in `.article-card__category`, so filtering
+    happens here rather than via a URL query param (the site's category
+    filter is client-side JS, no server-rendered filtered URL exists).
+
+    Returns dicts {url, category, kind, title, date} for PDF categories and
+    Geldbriefe; other categories are dropped.
     """
     soup = BeautifulSoup(html, 'html.parser')
-    links = []
+    articles = []
+    seen = set()
 
     for card in soup.find_all('a', class_=re.compile(r'\barticle-card\b')):
         href = card.get('href')
-        if not href or not href.startswith(BASE_URL):
+        if not href or not href.startswith(BASE_URL) or href in seen:
             continue
         category_tag = card.find(class_='article-card__category')
         category = category_tag.get_text(strip=True) if category_tag else ''
-        if 'Fachtext' not in category:
+        if category in PDF_CATEGORIES:
+            kind = 'pdf'
+        elif category == GELDBRIEF_CATEGORY:
+            kind = 'geldbrief'
+        else:
             continue
-        if href not in links:
-            links.append(href)
+        title_tag = card.find(class_='article-card__title')
+        date_tag = card.find(class_='article-card__date')
+        seen.add(href)
+        articles.append({
+            'url': href,
+            'category': category,
+            'kind': kind,
+            'title': title_tag.get_text(strip=True) if title_tag else '',
+            'date': parse_german_date(date_tag.get_text(strip=True) if date_tag else ''),
+        })
 
-    return links
+    return articles
+
+
+def extract_article_links(html: str) -> list:
+    """URLs of cards that carry a PDF (Fachtext/Publikation)."""
+    return [a['url'] for a in extract_articles(html) if a['kind'] == 'pdf']
+
+
+def find_chrome():
+    for c in CHROME_CANDIDATES:
+        if Path(c).exists():
+            return c
+        found = shutil.which(c)
+        if found:
+            return found
+    return None
+
+
+def print_page_to_pdf(url: str, output_path: Path, chrome: str) -> bool:
+    """Render a web page to PDF with headless Chrome/Edge."""
+    cmd = [chrome, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
+           "--virtual-time-budget=15000",
+           f"--print-to-pdf={output_path}", url]
+    try:
+        subprocess.run(cmd, capture_output=True, timeout=120)
+    except Exception as e:
+        print(f"  Print error: {e}")
+        return False
+    return output_path.exists() and output_path.stat().st_size > 10_000
+
+
+def wiki_web_slugs() -> set:
+    """Last path segment of every web_url in wiki/publikationen/*.md."""
+    slugs = set()
+    for md in WIKI_DIR.glob('*.md'):
+        try:
+            head = md.read_text(encoding='utf-8')[:4000]
+        except Exception:
+            continue
+        m = re.search(r'^web_url:\s*"?([^"\n]+)"?', head, re.M)
+        if m:
+            slugs.add(m.group(1).strip().rstrip('/').split('/')[-1].lower())
+    return slugs
+
 
 def find_pdf_link(article_url: str) -> tuple:
     """
@@ -211,16 +314,20 @@ def main():
     # Collect all article links from Fachtexte pages
     print("\nSammle Fachtexte-Links...")
     all_articles = []
+    geldbriefe = []
 
     for page in range(1, MAX_PAGES + 1):
         print(f"  Seite {page}...")
         try:
             html = get_archive_page(page)
-            links = extract_article_links(html)
-            print(f"    {len(links)} Fachtext-Links gefunden")
-            if not links and page > 1:
+            cards = extract_articles(html)
+            links = [a['url'] for a in cards if a['kind'] == 'pdf']
+            gb = [a for a in cards if a['kind'] == 'geldbrief']
+            print(f"    {len(links)} Fachtext/Publikation-Links, {len(gb)} Geldbriefe")
+            if not cards and page > 1:
                 break
             all_articles.extend(links)
+            geldbriefe.extend(gb)
         except Exception as e:
             print(f"    Fehler: {e}")
             break
@@ -237,7 +344,8 @@ def main():
         'skipped': [],
         'duplicates_removed': [],
         'no_pdf': [],
-        'error': []
+        'error': [],
+        'geldbriefe_skipped': [],
     }
 
     for i, article_url in enumerate(all_articles, 1):
@@ -294,6 +402,37 @@ def main():
             results['error'].append({'filename': filename, 'url': download_url})
 
         time.sleep(DELAY)
+
+    # Geldbriefe: print web page to PDF (only those since GELDBRIEF_SINCE)
+    new_gb = [g for g in geldbriefe if g['date'] and g['date'] >= GELDBRIEF_SINCE]
+    print(f"\nGeldbriefe seit {GELDBRIEF_SINCE.isoformat()}: {len(new_gb)}")
+    if new_gb:
+        chrome = find_chrome()
+        known_slugs = wiki_web_slugs()
+        if not chrome:
+            print("  Kein Chrome/Edge gefunden - Geldbriefe uebersprungen")
+        for g in new_gb:
+            slug = g['url'].rstrip('/').split('/')[-1].lower()
+            stem = sanitize_filename(g['title'] or slug) + GELDBRIEF_SUFFIX
+            filename = stem + ".pdf"
+            output_path = OUTPUT_DIR / filename
+            print(f"\n[Geldbrief] {slug[:50]}")
+            if slug in known_slugs or stem.lower() in existing or output_path.exists():
+                print("  Uebersprungen (existiert)")
+                results['geldbriefe_skipped'].append(filename)
+                continue
+            if not chrome:
+                results['error'].append({'filename': filename, 'url': g['url']})
+                continue
+            if print_page_to_pdf(g['url'], output_path, chrome):
+                print("  OK (Webseite gedruckt)")
+                results['downloaded'].append(filename)
+                existing.add(stem.lower())
+            else:
+                output_path.unlink(missing_ok=True)
+                print("  FEHLER beim Drucken")
+                results['error'].append({'filename': filename, 'url': g['url']})
+            time.sleep(DELAY)
 
     # Summary
     print("\n" + "=" * 50)

@@ -89,7 +89,11 @@ Review-Queue notieren — nicht den ganzen Lauf abbrechen.
 python scripts/download_fachtexte.py
 ```
 
-Das Skript lädt nur **neue** PDFs (dedupe gegen `publikationen/`) und schreibt
+Das Skript nimmt Karten der Kategorien „Fachtext“ und „Publikation“ (PDF-Download) sowie
+„Geldbrief“ ab `GELDBRIEF_SINCE` (Webseite als PDF gedruckt). Taucht auf der Website eine neue
+Kategorie für Papiere auf, findet der Lauf sie nicht — bei 0 Treffern trotz neuer Website-Inhalte
+die Kategorien prüfen (`PDF_CATEGORIES` im Skript).
+Es lädt nur **neue** PDFs (dedupe gegen `publikationen/`) und schreibt
 `publikationen/download_log.json` neu. Die Liste der diesmal neu geladenen Dateien steht
 danach unter dem Key `downloaded`:
 

@@ -194,7 +194,7 @@ Kopiert `wiki/publikationen/*.md` → `site/docs/publikationen/` und `publikatio
 
 ## Geldbrief-Sonderfall (kein nativer PDF-Download)
 
-Für Geldbriefe von dezernatzukunft.org, die keinen PDF-Download anbieten: HTML-Snapshot per `weasyprint` als Print-PDF nach `publikationen/<Titel> - Dezernat Zukunft.pdf` erzeugen (siehe `scripts/download_fachtexte.py` als Referenz), dann normaler Workflow.
+Für Geldbriefe von dezernatzukunft.org, die keinen PDF-Download anbieten: Webseite per Headless-Chrome als Print-PDF nach `publikationen/<Titel> - Dezernat Zukunft.pdf` drucken (`print_page_to_pdf` in `scripts/download_fachtexte.py`; der Scraper macht das für Geldbriefe ab `GELDBRIEF_SINCE` automatisch), dann normaler Workflow. Die Textkonvertierung solcher Druck-PDFs enthält Ligatur-Artefakte (eingeschobenes „ß“, „fi“ statt „?“) — Namen und Wörter im Stub korrigiert schreiben, Zahlen sind verlässlich.
 
 Dateinamenkonvention für Geldbriefe: `<Titel> - Dezernat Zukunft.pdf`. Für Fachtexte: `<Erstautor>-<YYYY>-<Kurztitel>.pdf`.
 

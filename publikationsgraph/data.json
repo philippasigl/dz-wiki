@@ -1108,7 +1108,7 @@
       "clusterB": "infra",
       "authors": [
         "Anna Kraus",
-        "Niels Waußer",
+        "Niels Wauer",
         "Uta Weiß",
         "Mareike Herrndorff",
         "Frederik Digulla",
@@ -1888,6 +1888,211 @@
       "pdf_url": "/publikationen/Was Stromsteuersenkungen leisten können.pdf",
       "web_url": "https://www.dezernatzukunft.org/publikationen/how-to-think-about-electricity-tax-cuts",
       "summary": "Die EU-Kommission will Strom nicht höher besteuern als Gas. Das Papier untersucht in sieben Mitgliedstaaten, was eine Stromsteuersenkung für Rechnungen, Elektrifizierungsanreize und öffentliche Haushalte bedeutet."
+    },
+    {
+      "id": "deutschland-hat-ein-innovationsproblem",
+      "title": "Deutschland hat ein Innovationsproblem",
+      "date": "2026-12-10",
+      "clusterA": "Wirtschaft",
+      "clusterB": "wirtschaftspolitik",
+      "authors": [
+        "Maximilian Paleschke"
+      ],
+      "tags": [
+        "innovation",
+        "industriepolitik",
+        "forschung",
+        "foerderung"
+      ],
+      "pdf_url": "/publikationen/Deutschland hat ein Innovationsproblem - Dezernat Zukunft.pdf",
+      "web_url": "https://dezernatzukunft.org/publikationen/deutschland-hat-ein-innovationsproblem",
+      "summary": "Deutschland gibt viel für Forschung und Entwicklung aus, führt aber in keinem Wachstumsmarkt. Die staatliche Innovationsförderung sollte sich an Fokusthemen, Wettbewerb und messbaren Ergebnissen ausrichten statt am Windhundprinzip."
+    },
+    {
+      "id": "rentenreform-in-raten",
+      "title": "Rentenreform in Raten",
+      "date": "2026-12-03",
+      "clusterA": "Sozialstaat",
+      "clusterB": "haushalt",
+      "authors": [
+        "Saskia Gottschalk",
+        "Florian Schuster-Johnson"
+      ],
+      "tags": [
+        "rente",
+        "sozialstaat",
+        "bundeshaushalt",
+        "arbeitsmarkt"
+      ],
+      "pdf_url": "/publikationen/Rentenreform in Raten - Dezernat Zukunft.pdf",
+      "web_url": "https://dezernatzukunft.org/publikationen/rentenreform-in-raten",
+      "summary": "Die Rentenreform der Bundesregierung ist groß, kommt bei der abschlagsfreien Rente nach 45 Jahren aber in Trippelschritten und entlastet den Bundeshaushalt kurzfristig nicht. Offen bleiben eine Härtefall-Frührente und Regeln für längeres Arbeiten."
+    },
+    {
+      "id": "wer-zahlt-die-rechnung-der-autobahn-gmbh",
+      "title": "Wer zahlt die Rechnung der Autobahn GmbH?",
+      "date": "2026-11-24",
+      "clusterA": "Verkehr",
+      "clusterB": "fiskalpolitik",
+      "authors": [
+        "Vera Huwe",
+        "Florian Schuster-Johnson",
+        "Philippa Sigl-Glöckner"
+      ],
+      "tags": [
+        "verkehr",
+        "schuldenbremse",
+        "infrastruktur",
+        "bund"
+      ],
+      "pdf_url": "/publikationen/Wer zahlt die Rechnung der Autobahn GmbH - Dezernat Zukunft.pdf",
+      "web_url": "https://dezernatzukunft.org/publikationen/wer-zahlt-die-rechnung-der-autobahn-gmbh",
+      "summary": "Die geplante Kreditfähigkeit der Autobahn GmbH ist im Kern eine goldene Regel für Autobahnen, setzt in der vorgesehenen Form aber Fehlanreize und verteuert Investitionen um geschätzt 900 Mio. € über zehn Jahre."
+    },
+    {
+      "id": "gegensteuern-beim-strompreis-was-hilft-wirklich",
+      "title": "Gegensteuern beim Strompreis: Was hilft wirklich?",
+      "date": "2026-11-19",
+      "clusterA": "Energie",
+      "clusterB": "haushalt",
+      "authors": [
+        "Felix Heilmann"
+      ],
+      "tags": [
+        "strompreis",
+        "energiewende",
+        "subventionen",
+        "bundeshaushalt"
+      ],
+      "pdf_url": "/publikationen/Gegensteuern beim Strompreis Was hilft wirklich - Dezernat Zukunft.pdf",
+      "web_url": "https://dezernatzukunft.org/publikationen/gegensteuern-beim-strompreis-was-hilft-wirklich",
+      "summary": "Strompreisentlastungen kosten den Bundeshaushalt 2027 über 30 Mrd. €, obwohl hohe Strompreise vor allem auf Gasimporte zurückgehen. Statt den Bestand zu subventionieren, sollte die Politik Elektrifizierung und den günstigen Ausbau von Erneuerbaren, Netzen und Flexibilität priorisieren."
+    },
+    {
+      "id": "bundeshaushalt-2027-zu-viele-rote-linien",
+      "title": "Bundeshaushalt 2027: Zu viele rote Linien",
+      "date": "2026-11-12",
+      "clusterA": "Finanzpolitik",
+      "clusterB": "haushalt",
+      "authors": [
+        "Florian Schuster-Johnson"
+      ],
+      "tags": [
+        "bundeshaushalt",
+        "konsolidierung",
+        "steuern",
+        "subventionen"
+      ],
+      "pdf_url": "/publikationen/Bundeshaushalt 2027 Zu viele rote Linien - Dezernat Zukunft.pdf",
+      "web_url": "https://dezernatzukunft.org/publikationen/bundeshaushalt-2027-zu-viele-rote-linien",
+      "summary": "Der Bundeshaushalt 2027 geht knapp auf, doch ab 2028 fehlen jährlich bis zu 50 Mrd. €. Hält die Regierung an ihren roten Linien fest, bleiben nur rund 7 Mrd. € Sparpotenzial."
+    },
+    {
+      "id": "60-prozent-der-sozialkuerzungen-auf-kosten-von-frauen",
+      "title": "60 Prozent der Sozialkürzungen auf Kosten von Frauen",
+      "date": "2026-11-09",
+      "clusterA": "Sozialstaat",
+      "clusterB": "haushalt",
+      "authors": [
+        "Saskia Gottschalk",
+        "Florian Schuster-Johnson"
+      ],
+      "tags": [
+        "sozialstaat",
+        "gleichstellung",
+        "bundeshaushalt",
+        "arbeitsmarkt"
+      ],
+      "pdf_url": "/publikationen/60 Prozent der Sozialkürzungen auf Kosten von Frauen - Dezernat Zukunft.pdf",
+      "web_url": "https://dezernatzukunft.org/publikationen/60-prozent-der-sozialkuerzungen-auf-kosten-von-frauen",
+      "summary": "Rund 60 Prozent der Sozialkürzungen im Bundeshaushalt 2027 treffen Frauen. Fehlende Gleichstellung am Arbeitsmarkt kostet den Staat jährlich rund 14 Mrd. € Kompensationszahlungen; Reformen für mehr Erwerbstätigkeit von Frauen würden die Haushalte langfristig entlasten."
+    },
+    {
+      "id": "hat-trump-geliefert",
+      "title": "Hat Trump geliefert?",
+      "date": "2026-11-02",
+      "clusterA": "Souveränität",
+      "clusterB": "ausland",
+      "authors": [
+        "Paul Görlich",
+        "Maximilian Paleschke",
+        "Philippa Sigl-Glöckner"
+      ],
+      "tags": [
+        "usa",
+        "industriepolitik",
+        "zoelle",
+        "investitionen"
+      ],
+      "pdf_url": "/publikationen/Hat Trump geliefert - Dezernat Zukunft.pdf",
+      "web_url": "https://dezernatzukunft.org/publikationen/hat-trump-geliefert",
+      "summary": "Bilanz von Trumps Wirtschaftspolitik zu den Midterms aus vier Blickwinkeln: Bisher zahlen die Konsumenten die Rechnung, es profitieren KI-nahe Branchen, die Krypto-Branche und die Familie Trump. Für Deutschland ist vor allem Trumps Ansatz zur Steuerung von Unternehmensinvestitionen relevant."
+    },
+    {
+      "id": "was-wird-aus-den-ruestungsmilliarden",
+      "title": "Was wird aus den Rüstungsmilliarden?",
+      "date": "2026-10-22",
+      "clusterA": "Souveränität",
+      "clusterB": "haushalt",
+      "authors": [
+        "Maximilian Paleschke",
+        "Paul Görlich",
+        "Philippa Sigl-Glöckner"
+      ],
+      "tags": [
+        "verteidigung",
+        "industriepolitik",
+        "bundeshaushalt",
+        "investitionen"
+      ],
+      "pdf_url": "/publikationen/Was wird aus den Rüstungsmilliarden - Dezernat Zukunft.pdf",
+      "web_url": "https://dezernatzukunft.org/publikationen/was-wird-aus-den-ruestungsmilliarden",
+      "summary": "Die Verteidigungsausgaben steigen bis 2031 auf 184 Mrd. €, doch der Beschaffungsboom ist endlich. Rüstungsunternehmen bauen Werke und Jobs auf, schütten aber auch deutlich mehr Dividenden aus. Planungssicherheit, Wertschöpfung im Inland und gelenkte Gewinnverwendung sollen den Boom in dauerhaftes Wachstum übersetzen."
+    },
+    {
+      "id": "financing-germany-s-distribution-grid-build-out",
+      "title": "Financing Germany's distribution grid build-out",
+      "date": "2026-11-05",
+      "clusterA": "Energie",
+      "clusterB": "infra",
+      "authors": [
+        "Mediha Inan",
+        "Felix Heilmann",
+        "Janek Steitz"
+      ],
+      "tags": [
+        "energienetze",
+        "stadtwerke",
+        "eigenkapital",
+        "energiewende"
+      ],
+      "pdf_url": "/publikationen/Financing Germany’s distribution grid build-out.pdf",
+      "web_url": "https://dezernatzukunft.org/publikationen/financing-germany-s-distribution-grid-build-out",
+      "summary": "English summary of the joint Agora Energiewende, Climate Neutrality Foundation and Dezernat Zukunft studies: German distribution system operators must invest €647 billion by 2045 and need €68 billion of new equity by 2035; an equity gap of about €13 billion remains, mainly among municipal operators."
+    },
+    {
+      "id": "konsolidierung-auf-kosten-von-frauen",
+      "title": "Konsolidierung auf Kosten von Frauen",
+      "date": "2026-11-09",
+      "clusterA": "Sozialstaat",
+      "clusterB": "haushalt",
+      "authors": [
+        "Saskia Gottschalk",
+        "Hanna Merki",
+        "Florian Schuster-Johnson",
+        "Philippa Sigl-Glöckner",
+        "Sven von Wangenheim"
+      ],
+      "tags": [
+        "sozialstaat",
+        "gleichstellung",
+        "bundeshaushalt",
+        "arbeitsmarkt",
+        "kitas"
+      ],
+      "pdf_url": "/publikationen/Konsolidierung auf Kosten von Frauen.pdf",
+      "web_url": "https://dezernatzukunft.org/publikationen/konsolidierung-auf-kosten-von-frauen",
+      "summary": "Rund 60 Prozent der für 2027 geplanten Sozialkürzungen gehen zu Lasten von Frauen. Fehlende Gleichstellung am Arbeitsmarkt kostet den Staat schon heute rund 14 Mrd. € im Jahr an Kompensationszahlungen; ein Reformpaket für mehr Erwerbstätigkeit von Frauen würde die Haushalte um bis zu 5 Mrd. € jährlich entlasten."
     }
   ],
   "edges": [
@@ -2585,6 +2790,132 @@
       "from": "how-to-think-about-electricity-tax-cuts",
       "to": "stromsubvention-als-konjunkturpolitik",
       "label": "Stromsteuersenkung-Vertiefung",
+      "confidence": "hoch"
+    },
+    {
+      "from": "deutschland-hat-ein-innovationsproblem",
+      "to": "viel-wissen-wenig-wachstum",
+      "label": "Vertiefung Innovationsförderung (Empfohlene Lektüre)",
+      "confidence": "hoch"
+    },
+    {
+      "from": "deutschland-hat-ein-innovationsproblem",
+      "to": "comeback-deutschland-industrie-turnarounds",
+      "label": "Industrie-Turnarounds (Empfohlene Lektüre)",
+      "confidence": "hoch"
+    },
+    {
+      "from": "rentenreform-in-raten",
+      "to": "wie-andere-laender-die-rente-finanzieren",
+      "label": "Rentenfinanzierung im Ländervergleich (Empfohlene Lektüre)",
+      "confidence": "hoch"
+    },
+    {
+      "from": "wer-zahlt-die-rechnung-der-autobahn-gmbh",
+      "to": "planungssicherheit-fuer-die-schiene",
+      "label": "Verkehrsfinanzierung außerhalb des Haushalts (Empfohlene Lektüre)",
+      "confidence": "hoch"
+    },
+    {
+      "from": "gegensteuern-beim-strompreis-was-hilft-wirklich",
+      "to": "implikationen-langfristiger-energiekostenunterschiede-fuer-energieintensive-industrien-und-den-wirtsc",
+      "label": "Energiekosten und Wettbewerbsfähigkeit (Empfohlene Lektüre, Fn. 5)",
+      "confidence": "hoch"
+    },
+    {
+      "from": "bundeshaushalt-2027-zu-viele-rote-linien",
+      "to": "konsolidierung-auf-kosten-von-frauen",
+      "label": "Sozialkürzungen zu Lasten von Frauen (Empfohlene Lektüre)",
+      "confidence": "hoch"
+    },
+    {
+      "from": "bundeshaushalt-2027-zu-viele-rote-linien",
+      "to": "bundeshaushaltsmonitor-2026",
+      "label": "Erwerbstätigkeit als Haushaltshebel (Empfohlene Lektüre)",
+      "confidence": "hoch"
+    },
+    {
+      "from": "60-prozent-der-sozialkuerzungen-auf-kosten-von-frauen",
+      "to": "konsolidierung-auf-kosten-von-frauen",
+      "label": "Begleit-Geldbrief zur Studie",
+      "confidence": "hoch"
+    },
+    {
+      "from": "hat-trump-geliefert",
+      "to": "europas-truempfe-gegen-trump",
+      "label": "US-Wirtschaftspolitik und Europa (Empfohlene Lektüre)",
+      "confidence": "hoch"
+    },
+    {
+      "from": "was-wird-aus-den-ruestungsmilliarden",
+      "to": "bedarf-von-700-milliarden-euro-verteidigung-bis-2040",
+      "label": "Verteidigungsbedarfe (Empfohlene Lektüre)",
+      "confidence": "hoch"
+    },
+    {
+      "from": "financing-germany-s-distribution-grid-build-out",
+      "to": "investitionen-in-eine-zukunftsfaehige-daseinsvorsorge",
+      "label": "Englische Zusammenfassung: Finanzierungsbedarfe (Literaturverzeichnis)",
+      "confidence": "hoch"
+    },
+    {
+      "from": "financing-germany-s-distribution-grid-build-out",
+      "to": "eigenkapital-fuer-die-energiewende",
+      "label": "Englische Zusammenfassung: Eigenkapitalinstrumente (Literaturverzeichnis)",
+      "confidence": "hoch"
+    },
+    {
+      "from": "financing-germany-s-distribution-grid-build-out",
+      "to": "was-taugt-der-deutschlandfonds",
+      "label": "Deutschlandfonds für EVU (Literaturverzeichnis)",
+      "confidence": "hoch"
+    },
+    {
+      "from": "konsolidierung-auf-kosten-von-frauen",
+      "to": "wer-reformen-will-muss-kitas-bauen",
+      "label": "Kita-Ausbau und Ehegattensplitting (Literaturverzeichnis)",
+      "confidence": "hoch"
+    },
+    {
+      "from": "konsolidierung-auf-kosten-von-frauen",
+      "to": "das-bildungsfinanzgeflecht",
+      "label": "Bildungsfinanzierung (Literaturverzeichnis)",
+      "confidence": "hoch"
+    },
+    {
+      "from": "wer-zahlt-die-rechnung-der-autobahn-gmbh",
+      "to": "bundeshaushalt-2027-zu-viele-rote-linien",
+      "label": "Verlagerung von Straßenbaukrediten in die Autobahn GmbH",
+      "confidence": "hoch"
+    },
+    {
+      "from": "gegensteuern-beim-strompreis-was-hilft-wirklich",
+      "to": "how-to-think-about-electricity-tax-cuts",
+      "label": "Stromsteuersenkung",
+      "confidence": "hoch"
+    },
+    {
+      "from": "gegensteuern-beim-strompreis-was-hilft-wirklich",
+      "to": "bundeshaushalt-2027-zu-viele-rote-linien",
+      "label": "Haushaltslücke 2028",
+      "confidence": "hoch"
+    },
+    {
+      "from": "60-prozent-der-sozialkuerzungen-auf-kosten-von-frauen",
+      "to": "wer-reformen-will-muss-kitas-bauen",
+      "label": "Kitas und Erwerbstätigkeit von Frauen",
+      "confidence": "hoch"
+    },
+    {
+      "from": "rentenreform-in-raten",
+      "to": "konsolidierung-auf-kosten-von-frauen",
+      "label": "Frauen und Rente / Sozialkürzungen",
+      "confidence": "hoch"
+    },
+    {
+      "from": "deutschland-hat-ein-innovationsproblem",
+      "to": "was-wird-aus-den-ruestungsmilliarden",
+      "label": "Verteidigungshaushalt als Innovationshaushalt",
       "confidence": "hoch"
     }
   ],

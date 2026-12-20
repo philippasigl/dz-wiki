@@ -1,5 +1,16 @@
 {
-  "downloaded": [],
+  "downloaded": [
+    "Konsolidierung auf Kosten von Frauen.pdf",
+    "Financing Germany’s distribution grid build-out.pdf",
+    "Deutschland hat ein Innovationsproblem - Dezernat Zukunft.pdf",
+    "Rentenreform in Raten - Dezernat Zukunft.pdf",
+    "Wer zahlt die Rechnung der Autobahn GmbH - Dezernat Zukunft.pdf",
+    "Gegensteuern beim Strompreis Was hilft wirklich - Dezernat Zukunft.pdf",
+    "Bundeshaushalt 2027 Zu viele rote Linien - Dezernat Zukunft.pdf",
+    "60 Prozent der Sozialkürzungen auf Kosten von Frauen - Dezernat Zukunft.pdf",
+    "Hat Trump geliefert - Dezernat Zukunft.pdf",
+    "Was wird aus den Rüstungsmilliarden - Dezernat Zukunft.pdf"
+  ],
   "skipped": [
     "Was Stromsteuersenkungen leisten können.pdf",
     "China’s Dedollarisation Strategy.pdf",
@@ -140,5 +151,6 @@
     }
   ],
   "no_pdf": [],
-  "error": []
+  "error": [],
+  "geldbriefe_skipped": []
 }
