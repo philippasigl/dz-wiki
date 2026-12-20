@@ -102,8 +102,8 @@ Alphabetisch sortiert.
 
 - **11 Themen-Seiten**
 - **67 Konzept-Seiten**
-- **111 Publikationen** im Korpus
+- **121 Publikationen** im Korpus
 
 ---
 
-*Letzte Aktualisierung: 2026-11-19*
+*Letzte Aktualisierung: 2026-12-20*

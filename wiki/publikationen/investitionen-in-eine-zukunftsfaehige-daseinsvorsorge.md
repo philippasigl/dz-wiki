@@ -1,7 +1,7 @@
 ---
 title: "Investitionen in eine zukunftsfähige Daseinsvorsorge: Von kleinen Stadtwerken bis zum Konzern"
 date: "2025-12-11"
-authors: ["Anna Kraus", "Niels Waußer", "Uta Weiß", "Mareike Herrndorff", "Frederik Digulla", "Janek Steitz", "Mediha Inan", "Nicolas Gassen"]
+authors: ["Anna Kraus", "Niels Wauer", "Uta Weiß", "Mareike Herrndorff", "Frederik Digulla", "Janek Steitz", "Mediha Inan", "Nicolas Gassen"]
 cluster: infra
 format: policy-paper
 tags: ["Energienetze", "Daseinsvorsorge", "Stadtwerke", "Investitionen", "Eigenkapital"]

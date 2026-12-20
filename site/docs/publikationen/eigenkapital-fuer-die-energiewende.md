@@ -7,9 +7,9 @@ authors:
  - "Johannes Schröten"
  - "Janek Steitz"
  - "Mediha Inan"
- - "Digulla"
- - "Wauer"
- - "Ostermayer"
+ - "Frederik Digulla"
+ - "Niels Wauer"
+ - "Max Ostermayer"
 format: "policy-paper"
 tags:
  - "energiewende"
