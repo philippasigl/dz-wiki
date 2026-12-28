@@ -2093,6 +2093,26 @@
       "pdf_url": "/publikationen/Konsolidierung auf Kosten von Frauen.pdf",
       "web_url": "https://dezernatzukunft.org/publikationen/konsolidierung-auf-kosten-von-frauen",
       "summary": "Rund 60 Prozent der für 2027 geplanten Sozialkürzungen gehen zu Lasten von Frauen. Fehlende Gleichstellung am Arbeitsmarkt kostet den Staat schon heute rund 14 Mrd. € im Jahr an Kompensationszahlungen; ein Reformpaket für mehr Erwerbstätigkeit von Frauen würde die Haushalte um bis zu 5 Mrd. € jährlich entlasten."
+    },
+    {
+      "id": "jahresend-geldbrief-2026-deutschland-kann-gewinnen",
+      "title": "Jahresend-Geldbrief 2026: Deutschland kann gewinnen",
+      "date": "2026-12-21",
+      "clusterA": "Wirtschaft",
+      "clusterB": "wirtschaftspolitik",
+      "authors": [
+        "Philippa Sigl-Glöckner"
+      ],
+      "tags": [
+        "industriepolitik",
+        "wettbewerbsfaehigkeit",
+        "wachstum",
+        "konsum",
+        "china"
+      ],
+      "pdf_url": "/publikationen/Jahresend-Geldbrief 2026 Deutschland kann gewinnen - Dezernat Zukunft.pdf",
+      "web_url": "https://dezernatzukunft.org/publikationen/deutschland-kann-gewinnen",
+      "summary": "Deutschland hat seit 2019 neun Prozent seiner Industriejobs verloren, kann aber wieder wachsen, wenn es die Priorität auf Technologieführerschaft in Wachstumsprodukten legt, Europas Marktmacht nutzt und den Binnenkonsum über existenzsichernde Erwerbseinkommen stärkt."
     }
   ],
   "edges": [
@@ -2917,6 +2937,30 @@
       "to": "was-wird-aus-den-ruestungsmilliarden",
       "label": "Verteidigungshaushalt als Innovationshaushalt",
       "confidence": "hoch"
+    },
+    {
+      "from": "jahresend-geldbrief-2026-deutschland-kann-gewinnen",
+      "to": "welche-maerkte-sich-lohnen",
+      "label": "Nutzfahrzeuge: Kostensenkung vs. Preissetzungsmacht",
+      "confidence": "mittel"
+    },
+    {
+      "from": "jahresend-geldbrief-2026-deutschland-kann-gewinnen",
+      "to": "konsolidierung-auf-kosten-von-frauen",
+      "label": "Erwerbseinkommen von Frauen / 14 Mrd. € Sozialleistungen",
+      "confidence": "mittel"
+    },
+    {
+      "from": "jahresend-geldbrief-2026-deutschland-kann-gewinnen",
+      "to": "wie-china-markt-fuer-markt-erobert",
+      "label": "China und deutsche Industrie",
+      "confidence": "mittel"
+    },
+    {
+      "from": "jahresend-geldbrief-2026-deutschland-kann-gewinnen",
+      "to": "comeback-deutschland-industrie-turnarounds",
+      "label": "Industrie-Turnaround",
+      "confidence": "mittel"
     }
   ],
   "clusters": {
